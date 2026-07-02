@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+::selection {
+  background: #c2603f;
+  color: #171511;
+}
+
+:focus-visible {
+  outline: 1px solid rgba(233, 228, 216, 0.65);
+  outline-offset: 2px;
+}
+
+/*
+ * A disc falling into place: accelerates on the way down, lands, and
+ * settles with a small rebound. --fall-from is set per-piece from the
+ * landing row; the duration scales with fall distance.
+ */
+@keyframes piece-drop {
+  0% {
+    transform: translateY(var(--fall-from, -600%));
+    animation-timing-function: cubic-bezier(0.5, 0, 0.88, 0.4);
+  }
+  72% {
+    transform: translateY(0);
+    animation-timing-function: cubic-bezier(0.15, 0.55, 0.35, 1);
+  }
+  86% {
+    transform: translateY(-4.5%);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.4, 1);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes piece-win-pulse {
+  0%,
+  100% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(1.4);
+  }
+}
+
+.piece-drop {
+  animation: piece-drop 300ms both;
+}
+
+.piece-win {
+  animation: piece-win-pulse 1.6s ease-in-out infinite;
+}
+
+.piece-drop-win {
+  animation:
+    piece-drop 300ms both,
+    piece-win-pulse 1.6s ease-in-out 350ms infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .piece-drop,
+  .piece-win,
+  .piece-drop-win {
+    animation: none;
+  }
+}
